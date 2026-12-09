@@ -1,0 +1,438 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>网页使用教程 · 5 个设计素材站</title>
+<style>
+:root{
+  --bg:#f4f5f7; --surface:#ffffff; --surface2:#eceef2; --ink:#14161c; --muted:#5b6170;
+  --line:#d9dce3; --code:#14161c; --code-ink:#e8ebf2;
+  --c1:#6d4bd8; --c2:#0e7c86; --c3:#d94f70; --c4:#b7791f; --c5:#2e7d4f;
+  --accent:#14161c; --radius:16px;
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1015;--surface:#171a22;--surface2:#1f232f;--ink:#eceef4;--muted:#a3a9b8;--line:#2b3040;--code:#0a0c10;--code-ink:#e8ebf2;--accent:#eceef4;
+  --c1:#a78bfa;--c2:#4cc9d4;--c3:#fb8fab;--c4:#e8b34b;--c5:#6fce9a;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
+  line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+a{color:inherit}
+.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 72px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .inner{max-width:1060px;margin:0 auto;padding:10px 20px;display:flex;gap:8px;flex-wrap:wrap}
+nav a{flex:0 0 auto;text-decoration:none;font-size:14px;font-weight:600;padding:8px 14px;min-height:36px;display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+nav a:hover{border-color:var(--ink)}
+
+/* hero */
+.hero{padding:44px 0 8px}
+.hero h1{font-size:clamp(30px,6vw,52px);line-height:1.15;margin:0 0 14px;letter-spacing:-.01em}
+.hero p.lede{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:42em;margin:0 0 8px}
+.hero .meta{font-size:13px;color:var(--muted);margin-top:14px}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:28px 0 6px}
+.pipe a{text-decoration:none;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--pc);border-radius:12px;padding:14px;min-height:36px}
+.pipe .step{font-size:12px;color:var(--muted);font-weight:700}
+.pipe .name{font-weight:800;font-size:16px;margin:2px 0}
+.pipe .job{font-size:13px;color:var(--muted);line-height:1.5}
+@media(max-width:760px){.pipe{grid-template-columns:1fr 1fr}.pipe a:last-child{grid-column:1/-1}}
+
+/* quick pick */
+h2.sec{font-size:clamp(22px,4vw,30px);margin:48px 0 6px}
+p.sub{color:var(--muted);margin:0 0 18px;max-width:44em}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.pick div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px}
+.pick b{display:block;margin-bottom:4px}
+.pick span{color:var(--muted);font-size:14px}
+
+/* site sections */
+.site{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-top:22px;scroll-margin-top:76px}
+.site-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start;justify-content:space-between}
+.site h3{font-size:26px;margin:0;line-height:1.25}
+.site .tagline{color:var(--muted);margin:4px 0 0;max-width:38em}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;border:1px solid var(--pc);color:var(--pc);vertical-align:2px;margin-left:8px;white-space:nowrap}
+.visit{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;white-space:nowrap}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:20px 0}
+.fact{background:var(--surface2);border-radius:12px;padding:12px 14px}
+.fact .k{font-size:12px;color:var(--muted);font-weight:700}
+.fact .v{font-weight:700;font-size:15px;line-height:1.45}
+.cols{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.site{padding:20px}}
+.site h4{margin:18px 0 8px;font-size:16px}
+.site h4:first-child{margin-top:0}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin-bottom:10px}
+ol.steps li::marker{font-weight:800;color:var(--pc)}
+ul.plain{margin:0;padding-left:20px}
+ul.plain li{margin-bottom:7px}
+.warn{border:1px dashed var(--pc);border-radius:12px;padding:12px 16px;font-size:14px;margin-top:16px}
+.warn b{color:var(--pc)}
+
+/* copy blocks */
+.copybox{background:var(--code);color:var(--code-ink);border-radius:12px;padding:16px;margin-top:14px}
+.copybox .bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px}
+.copybox .bar span{font-size:12px;opacity:.75;font-weight:700}
+.copybox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.65}
+.copybtn{min-height:36px;padding:6px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-weight:700;cursor:pointer;font-size:13px}
+.copybtn:active{transform:scale(.97)}
+
+/* table -> stacked cards on phone */
+table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+th,td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;font-size:14.5px}
+th{background:var(--surface2);font-size:13px}
+tr:last-child td{border-bottom:0}
+@media(max-width:700px){
+  table,thead,tbody,tr,td{display:block}
+  thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:10px 0}
+  tr:last-child{border-bottom:0}
+  td{border:0;padding:5px 16px}
+  td::before{content:attr(data-k);display:block;font-size:12px;font-weight:700;color:var(--muted)}
+  td:first-child{font-size:17px;font-weight:800}
+  td:first-child::before{display:none}
+}
+
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;counter-reset:fl}
+.flow div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;position:relative}
+.flow div::before{counter-increment:fl;content:counter(fl);display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);align-items:center;justify-content:center;font-weight:800;font-size:14px;margin-bottom:8px}
+.flow b{display:block}
+.flow span{color:var(--muted);font-size:14px}
+
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 18px;margin-top:10px}
+summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center}
+details p{color:var(--muted);margin:0 0 16px}
+footer{margin-top:52px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer a{word-break:break-all}
+footer li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<nav aria-label="本页导航"><div class="inner">
+  <a href="#pick">快速选型</a>
+  <a href="#refero">Refero Styles</a>
+  <a href="#scrolltide">Scrolltide</a>
+  <a href="#shaders">Scroll Shaders</a>
+  <a href="#cta">CTA Gallery</a>
+  <a href="#footer">Footer Design</a>
+  <a href="#compare">对比表</a>
+  <a href="#workflow">组合用法</a>
+</div></nav>
+
+<div class="wrap">
+<header class="hero">
+  <h1>5 个让 AI 做的网页<br>不像 AI 做的网站</h1>
+  <p class="lede">这 5 个站分工不同：一个定整体风格、一个给整页动效模板、一个给动态背景、两个是免费灵感库（按钮区和页脚）。不用全买——先看下面按需求选，再看每个站的具体步骤。</p>
+  <div class="pipe">
+    <a href="#refero" style="--pc:var(--c1)"><div class="step">第 1 步 · 定风格</div><div class="name">Refero Styles</div><div class="job">把大厂网站的配色字体变成 AI 能读的 DESIGN.md</div></a>
+    <a href="#scrolltide" style="--pc:var(--c2)"><div class="step">第 2 步 · 定动效</div><div class="name">Scrolltide</div><div class="job">滚动驱动的整页模板，复制提示词给 AI</div></a>
+    <a href="#shaders" style="--pc:var(--c3)"><div class="step">第 3 步 · 定背景</div><div class="name">Scroll Shaders</div><div class="job">会呼吸的 WebGL 动态背景，代码或视频</div></a>
+    <a href="#cta" style="--pc:var(--c4)"><div class="step">第 4 步 · 定转化</div><div class="name">CTA Gallery</div><div class="job">免费看别人按钮区怎么设计、怎么写文案</div></a>
+    <a href="#footer" style="--pc:var(--c5)"><div class="step">第 5 步 · 定页脚</div><div class="name">Footer Design</div><div class="job">免费看全网最好的页脚长什么样</div></a>
+  </div>
+  <p class="meta">内容按各站官网核对，核对日期 2026 年 12 月 8 日。价格和数量会变，购买前以官网定价页为准。</p>
+</header>
+
+<section id="pick">
+  <h2 class="sec">先按需求选，别全买</h2>
+  <p class="sub">两个免费站任何人都能直接用；三个付费站都是给「用 AI 写代码」的人准备的素材库，买之前先用免费部分试一轮。</p>
+  <div class="pick">
+    <div><b>只想找灵感，不花钱</b><span>CTA Gallery + Footer Design，打开就能逛，截图或发链接给 AI 照着改。</span></div>
+    <div><b>AI 做的页面总是千篇一律</b><span>Refero Styles：先挑一个真实网站的风格文件喂给 AI，再让它写页面。</span></div>
+    <div><b>想要滚动时有电影感的整页</b><span>Scrolltide：整页模板 + 长提示词，粘贴给 Claude / Cursor / v0 生成。</span></div>
+    <div><b>只缺一个高级感动态背景</b><span>Scroll Shaders：单个背景的代码、视频、静态图一次给齐。</span></div>
+    <div><b>只买一个付费的</b><span>常做整站选 Scrolltide；只做落地页首屏选 Scroll Shaders；风格总跑偏选 Refero。</span></div>
+    <div><b>完全不会代码</b><span>先用两个免费站找参考，把链接和截图发给 AI 让它仿做，付费站等用熟了再考虑。</span></div>
+  </div>
+</section>
+
+<!-- 1 Refero -->
+<section class="site" id="refero" style="--pc:var(--c1)">
+  <div class="site-head">
+    <div><h3>1 · Refero Styles<span class="badge">浏览免费 · Beta</span></h3>
+    <p class="tagline">把 Apple、Linear、Notion 这类真实网站的设计拆成一份 DESIGN.md 文件：配色、字体、间距、组件规则全写好，AI 读完就按这个风格做页面。</p></div>
+    <a class="visit" href="https://styles.refero.design/" target="_blank" rel="noopener">打开网站 ↗</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">库里有多少</div><div class="v">2,000+ 个设计系统，每周新增</div></div>
+    <div class="fact"><div class="k">你拿到什么</div><div class="v">一份 DESIGN.md（Markdown 文件）</div></div>
+    <div class="fact"><div class="k">配合什么用</div><div class="v">Cursor、Claude Code、Codex、v0、Lovable</div></div>
+    <div class="fact"><div class="k">费用</div><div class="v">浏览免费；更多风格与 MCP 自动调用需 Refero 付费计划</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>使用步骤</h4>
+      <ol class="steps">
+        <li>打开网站，在搜索框输入品牌名（如 Linear、Raycast），或按气质搜（如「Apple-like」）。</li>
+        <li>点开一个风格，先看它的配色、字体、间距和组件说明，确认气质对不对。</li>
+        <li>复制或下载它的 DESIGN.md，放到你的项目根目录，文件名就叫 <span class="mono">DESIGN.md</span>。</li>
+        <li>让 AI 先读这个文件再写页面（提示词见右侧），之后每个页面都让它遵守同一份文件，风格就不会跑偏。</li>
+        <li>进阶：付费后可接 Refero 的 MCP，让 AI 在对话里自己去库里查风格，不用手动下载。</li>
+      </ol>
+      <div class="warn"><b>注意：</b>这是对别人网站风格的分析文件，原样用会很像原站。把主色、字体换成自己的，只借它的排版规律和间距体系。</div>
+    </div>
+    <div>
+      <h4>粘贴给 AI 的话</h4>
+      <div class="copybox"><div class="bar"><span>提示词模板</span><button class="copybtn" type="button">复制</button></div>
+      <pre>先读项目根目录的 DESIGN.md。
+之后所有页面和组件都严格按它执行：
+用它给的准确色值、字体、间距和圆角，
+不要新增它没写的颜色、字体和特效。
+做完后对照 DESIGN.md 自查一遍再给我。</pre></div>
+      <h4 style="margin-top:20px">适合 / 不适合</h4>
+      <ul class="plain">
+        <li>适合：用 AI 做多个页面、怕风格不统一的人。</li>
+        <li>不适合：只做一个简单页面——直接描述风格就够了。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 2 Scrolltide -->
+<section class="site" id="scrolltide" style="--pc:var(--c2)">
+  <div class="site-head">
+    <div><h3>2 · Scrolltide<span class="badge">付费 · 有免费模板</span></h3>
+    <p class="tagline">滚动驱动的「电影感」网站模板库。每个模板配一段长提示词，复制后粘贴给 AI，它就能生成一个滚动时有动画的完整页面。</p></div>
+    <a class="visit" href="https://www.scrolltide.co/" target="_blank" rel="noopener">打开网站 ↗</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">库里有多少</div><div class="v">182 个模板、140 个组件、177 个背景、31 个区块、23 个应用界面</div></div>
+    <div class="fact"><div class="k">你拿到什么</div><div class="v">可复制的长提示词，多数模板还带完整源码</div></div>
+    <div class="fact"><div class="k">配合什么用</div><div class="v">Claude、Cursor、v0、Lovable；生成 React / Next.js 项目</div></div>
+    <div class="fact"><div class="k">费用（官网标价）</div><div class="v">月付 $39（每周 10 个）· 年付 $144 · 终身 $299 一次付清</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>使用步骤</h4>
+      <ol class="steps">
+        <li>先逛免费模板（约 8–9 个），挑一个点开看预览视频，确认动效是你想要的。</li>
+        <li>复制它的提示词，粘贴给你的 AI 工具，让它生成项目；有源码的也可以直接下载源码改。</li>
+        <li>生成后先换文案和图片，再微调颜色，不要一上来就大改结构。</li>
+        <li>整页用不上时，改用库里的单个组件、区块（定价表、评价墙、页脚）或应用界面，拼进现有页面。</li>
+        <li>每周五有新模板上架；年付和终身还包含 3D 合集和 MCP（让 AI 自己搜库取提示词）。</li>
+      </ol>
+      <div class="warn"><b>注意：</b>它不是建站工具——没有托管、没有在线编辑器，生成的代码要你自己运行和部署。所有销售为最终销售、不退款，月付每周有 10 个新模板的上限，部分合集仅年付/终身包含，购买前看清定价页。</div>
+    </div>
+    <div>
+      <h4>粘贴提示词后补这句</h4>
+      <div class="copybox"><div class="bar"><span>提示词模板</span><button class="copybtn" type="button">复制</button></div>
+      <pre>（先粘贴 Scrolltide 复制的完整提示词）
+
+生成后把文案换成我的：
+产品名：___
+一句话卖点：___
+按钮文案：___
+保留原有滚动动效和排版，
+只换文字、图片和主色。</pre></div>
+      <h4 style="margin-top:20px">适合 / 不适合</h4>
+      <ul class="plain">
+        <li>适合：经常给客户或自己做落地页、作品集的人。</li>
+        <li>不适合：只做一个页面——先用免费模板试，够用就别买。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Scroll Shaders -->
+<section class="site" id="shaders" style="--pc:var(--c3)">
+  <div class="site-head">
+    <div><h3>3 · Scroll Shaders<span class="badge">付费 · 预览免费</span></h3>
+    <p class="tagline">会呼吸的动态背景库：渐变、极光、液态金属、火焰等 WebGL 效果，放在首屏或区块后面，页面立刻有高级感。</p></div>
+    <a class="visit" href="https://scrollshaders.com/" target="_blank" rel="noopener">打开网站 ↗</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">库里有多少</div><div class="v">164 个背景与组件；另有 77 张 6K 静态图（15 个合集）</div></div>
+    <div class="fact"><div class="k">每个给你什么</div><div class="v">React 组件、纯 HTML+JS 代码、无缝循环 MP4（1080/720/480p）、2560px 静态图</div></div>
+    <div class="fact"><div class="k">要不要装库</div><div class="v">不用 three.js，一个文件搞定；滚出屏幕自动暂停</div></div>
+    <div class="fact"><div class="k">费用（公开标价）</div><div class="v">月付 $29（每周开 10 个）· 年付 $129 · 终身 $239</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>使用步骤</h4>
+      <ol class="steps">
+        <li>免费浏览全部预览，用颜色筛选找和你品牌色接近的背景，点开看全屏实时效果。</li>
+        <li>选定后决定拿哪种格式：做网站优先拿代码（清晰、文件小）；放进幻灯片、视频或无代码工具就拿 MP4。</li>
+        <li>把代码粘贴进页面对应位置，或把文件发给 AI 让它嵌到首屏背景层，并让它保证文字在背景上看得清。</li>
+        <li>想要静态图做封面或海报，用它给的 6K 图，含手机竖版。</li>
+        <li>除背景外还有带动态效果的按钮、卡片、边框组件，适合点缀一两个位置，别全页都用。</li>
+      </ol>
+      <div class="warn"><b>注意：</b>预览免费，代码和文件要付费计划；月付每周只能新开 10 个。授权含个人和客户项目，但不能把素材本身打包转卖。除商家出错外不退款。</div>
+    </div>
+    <div>
+      <h4>让 AI 嵌入时这样说</h4>
+      <div class="copybox"><div class="bar"><span>提示词模板</span><button class="copybtn" type="button">复制</button></div>
+      <pre>把这个 shader 组件放到首屏背景层，
+铺满整个首屏，文字浮在它上面。
+要求：
+1. 背景不挡按钮点击
+2. 文字对比度足够，必要时加一层暗色遮罩
+3. 手机上不卡顿，滚出屏幕自动暂停
+4. 用户开启「减少动态」时显示静态图</pre></div>
+      <h4 style="margin-top:20px">适合 / 不适合</h4>
+      <ul class="plain">
+        <li>适合：落地页、发布页、海报图缺一个主视觉背景。</li>
+        <li>不适合：信息密集的后台页面，动态背景只会干扰阅读。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CTA -->
+<section class="site" id="cta" style="--pc:var(--c4)">
+  <div class="site-head">
+    <div><h3>4 · CTA Gallery<span class="badge">完全免费</span></h3>
+    <p class="tagline">专门收集「让用户点下去」的区域：按钮、表单、弹窗、订阅框、定价区。看真实网站怎么设计、怎么写那句按钮文案。</p></div>
+    <a class="visit" href="https://www.cta.gallery/" target="_blank" rel="noopener">打开网站 ↗</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">分类方式</div><div class="v">8 种类型：按钮、购买、下载、表单、弹窗、导航、订阅、定价</div></div>
+    <div class="fact"><div class="k">筛选方式</div><div class="v">按行业、按深色/浅色模式</div></div>
+    <div class="fact"><div class="k">每个条目能看</div><div class="v">桌面版与手机版截图、原站链接、相似推荐</div></div>
+    <div class="fact"><div class="k">费用</div><div class="v">免费浏览；页面里混有赞助模板，注意区分</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>使用步骤</h4>
+      <ol class="steps">
+        <li>先按你的目的选类型：卖东西看「购买/定价」，涨粉看「订阅」，留资看「表单」。</li>
+        <li>再用行业和深/浅色筛选，缩小到和你页面气质接近的例子。</li>
+        <li>点开条目，对比桌面版和手机版，重点看三件事：按钮文案几个词、按钮和背景的对比、按钮周围留了多少空白。</li>
+        <li>点「View website」去原站看它在真实页面里的位置和动效。</li>
+        <li>站内还有 CTA 文案写作技巧页，写按钮文字前先扫一遍。自己的好设计也可以通过 Submit Your CTA 投稿。</li>
+      </ol>
+      <div class="warn"><b>注意：</b>这是灵感库，不提供代码。借的是结构和文案思路，别原样照抄别人的文案和品牌元素；赞助模板用之前看清它自己的授权。</div>
+    </div>
+    <div>
+      <h4>把参考发给 AI 时这样说</h4>
+      <div class="copybox"><div class="bar"><span>提示词模板</span><button class="copybtn" type="button">复制</button></div>
+      <pre>参考这个 CTA 的结构（附链接或截图）：
+标题一行、副标题一行、一个主按钮、
+按钮下方一行小字说明。
+按我的品牌色和文案重做，
+不要照抄它的文字。
+手机上按钮要够大、好点。</pre></div>
+      <h4 style="margin-top:20px">适合 / 不适合</h4>
+      <ul class="plain">
+        <li>适合：落地页转化区没思路、按钮文案写不好时。</li>
+        <li>不适合：找整页排版灵感——它只收 CTA 这一块。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Footer -->
+<section class="site" id="footer" style="--pc:var(--c5)">
+  <div class="site-head">
+    <div><h3>5 · Footer Design<span class="badge">完全免费</span></h3>
+    <p class="tagline">全网只收页脚的灵感库。页脚是最容易被敷衍、又最显档次的地方——大字排版、网格链接、动画页脚这里都有。</p></div>
+    <a class="visit" href="https://www.footer.design/" target="_blank" rel="noopener">打开网站 ↗</a>
+  </div>
+  <div class="facts">
+    <div class="fact"><div class="k">分类方式</div><div class="v">按风格：大字、小字、插画、网格、扁平、动画、卡片、亮色、深色等</div></div>
+    <div class="fact"><div class="k">也能按类型</div><div class="v">机构、电商、音乐等网站类型</div></div>
+    <div class="fact"><div class="k">每个条目能看</div><div class="v">页脚截图、Editor's Choice 精选标记、原站链接</div></div>
+    <div class="fact"><div class="k">费用</div><div class="v">免费浏览，可投稿、可订阅月刊</div></div>
+  </div>
+  <div class="cols">
+    <div>
+      <h4>使用步骤</h4>
+      <ol class="steps">
+        <li>先想清楚你的页脚要承担什么：只是放链接，还是要做品牌收尾（大 Logo、大字标语）。</li>
+        <li>按风格筛选：想要品牌感选「大字」，信息多选「网格」，想要动效选「动画」，深色页面选「深色」。</li>
+        <li>优先看带 Editor's Choice 的条目，质量更稳；点 Visit website 去原站滚到最底，看它和整页的衔接。</li>
+        <li>截图或复制链接发给 AI，让它按这个结构、用你的链接和品牌色重做。</li>
+        <li>订阅它的月刊，新收录的页脚会发到邮箱；自己的作品也可以投稿。</li>
+      </ol>
+      <div class="warn"><b>注意：</b>同样是灵感库、没有代码。页脚里的链接分组（产品/公司/资源/法律）值得学，具体文案和 Logo 换成自己的。</div>
+    </div>
+    <div>
+      <h4>把参考发给 AI 时这样说</h4>
+      <div class="copybox"><div class="bar"><span>提示词模板</span><button class="copybtn" type="button">复制</button></div>
+      <pre>参考这个页脚的结构（附链接或截图）：
+上方链接分组、下方大字品牌名、
+最底部版权和社交链接。
+换成我的品牌名、链接和配色，
+手机上链接分组要堆叠整齐、好点。</pre></div>
+      <h4 style="margin-top:20px">适合 / 不适合</h4>
+      <ul class="plain">
+        <li>适合：页面主体做完、页脚总是草草收尾时。</li>
+        <li>不适合：找首屏或整页灵感——它只收页脚。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="compare">
+  <h2 class="sec">五站对比表</h2>
+  <p class="sub">一句话记住分工：Refero 管风格、Scrolltide 管整页动效、Scroll Shaders 管背景、CTA 和 Footer 管两个免费参考区。</p>
+  <table>
+    <thead><tr><th>网站</th><th>解决什么问题</th><th>你拿到什么</th><th>费用</th><th>需要会代码吗</th></tr></thead>
+    <tbody>
+      <tr><td>Refero Styles</td><td data-k="解决什么问题">AI 做页面风格千篇一律、不统一</td><td data-k="你拿到什么">DESIGN.md 风格文件</td><td data-k="费用">浏览免费，更多需付费计划</td><td data-k="需要会代码吗">会用 AI 编程工具即可</td></tr>
+      <tr><td>Scrolltide</td><td data-k="解决什么问题">整页没有滚动动效、像模板站</td><td data-k="你拿到什么">整页提示词 + 多数带源码</td><td data-k="费用">$39/月 · $144/年 · $299 终身</td><td data-k="需要会代码吗">需要自己运行部署生成的项目</td></tr>
+      <tr><td>Scroll Shaders</td><td data-k="解决什么问题">首屏背景太素、没高级感</td><td data-k="你拿到什么">背景代码 / MP4 / 6K 图</td><td data-k="费用">$29/月 · $129/年 · $239 终身</td><td data-k="需要会代码吗">粘贴代码或用 MP4，二选一</td></tr>
+      <tr><td>CTA Gallery</td><td data-k="解决什么问题">按钮区不知道怎么设计和写文案</td><td data-k="你拿到什么">真实案例截图 + 原站链接</td><td data-k="费用">免费</td><td data-k="需要会代码吗">不用，看完发给 AI 仿做</td></tr>
+      <tr><td>Footer Design</td><td data-k="解决什么问题">页脚敷衍、收尾没档次</td><td data-k="你拿到什么">页脚案例截图 + 原站链接</td><td data-k="费用">免费</td><td data-k="需要会代码吗">不用，看完发给 AI 仿做</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section id="workflow">
+  <h2 class="sec">组合用法：做一个落地页的顺序</h2>
+  <p class="sub">五个站不用全用上。按这个顺序走，每一步只解决一个问题，AI 就不会乱发挥。</p>
+  <div class="flow">
+    <div><b>定风格</b><span>Refero 挑一份 DESIGN.md 放进项目，全程让 AI 遵守。</span></div>
+    <div><b>定骨架</b><span>Scrolltide 免费模板先试，动效对路再考虑付费解锁。</span></div>
+    <div><b>换背景</b><span>首屏太素时，从 Scroll Shaders 换一个动态背景。</span></div>
+    <div><b>磨转化区</b><span>CTA Gallery 找同行业例子，改按钮文案和布局。</span></div>
+    <div><b>收尾</b><span>Footer Design 选一个页脚结构，换上自己的链接。</span></div>
+    <div><b>自查</b><span>手机打开看一遍：文字看得清、按钮好点、背景不卡。</span></div>
+  </div>
+
+  <details><summary>免费能用到什么程度？</summary><p>CTA Gallery 和 Footer Design 完全免费；Refero 可免费浏览风格库；Scrolltide 有约 8–9 个免费模板；Scroll Shaders 可免费看全部预览。先把免费部分用一轮，确认流程顺手再付费。</p></details>
+  <details><summary>付费站能退款吗？</summary><p>Scrolltide 和 Scroll Shaders 都写明数字产品即时交付、所有销售为最终销售。Scroll Shaders 仅在商家出错（重复扣款、扣错金额、付费后无权限）时处理。买之前先用免费模板和预览确认。</p></details>
+  <details><summary>买来的素材能用在客户项目上吗？</summary><p>Scrolltide 和 Scroll Shaders 的授权都包含个人和客户项目；但不能把提示词、模板或背景素材本身打包转卖或当素材库分发。两个免费灵感库只借结构思路，不要照抄文案和品牌元素。</p></details>
+  <details><summary>月付的「每周 10 个」是什么意思？</summary><p>Scrolltide 月付每周最多新解锁 10 个付费模板，Scroll Shaders 月付每周最多新开 10 个素材；已经开过的重复使用不计数。年付和终身没有这个上限。</p></details>
+</section>
+
+<footer>
+  <p>官网链接（点上方各站的「打开网站」也可直达）：</p>
+  <ul>
+    <li>Refero Styles：<a href="https://styles.refero.design/" target="_blank" rel="noopener">https://styles.refero.design/</a></li>
+    <li>Scrolltide：<a href="https://www.scrolltide.co/" target="_blank" rel="noopener">https://www.scrolltide.co/</a></li>
+    <li>Scroll Shaders：<a href="https://scrollshaders.com/" target="_blank" rel="noopener">https://scrollshaders.com/</a></li>
+    <li>CTA Gallery：<a href="https://www.cta.gallery/" target="_blank" rel="noopener">https://www.cta.gallery/</a></li>
+    <li>Footer Design：<a href="https://www.footer.design/" target="_blank" rel="noopener">https://www.footer.design/</a></li>
+  </ul>
+  <p>价格、数量为 2026 年 12 月 8 日核对时的官网与公开标价，之后可能调整，以各站定价页为准。</p>
+</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copybtn').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.closest('.copybox').querySelector('pre');
+    var text=pre.innerText;
+    function done(){btn.textContent='已复制 ✓';setTimeout(function(){btn.textContent='复制';},1600);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done,function(){fallback();});
+    }else{fallback();}
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);
+      ta.select();try{document.execCommand('copy');done();}catch(e){btn.textContent='请手动复制';}
+      document.body.removeChild(ta);
+    }
+  });
+});
+</script>
+</body>
+</html>
